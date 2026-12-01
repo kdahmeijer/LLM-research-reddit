@@ -1,3 +1,3 @@
 # LLM research reddit
 
-dax is een lievertje
+dax is een lieverdje
