@@ -1,1 +1,7 @@
+# macOS Finder metadata
+.DS_Store
+**/.DS_Store
+
+# Parquet data files
 *.parquet
+**/*.parquet
