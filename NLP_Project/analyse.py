@@ -21,9 +21,12 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 # Instellingen
 # ---------------------------------------------------------------------------
+from pathlib import Path
+MAP = Path(__file__).parent
+
 BESTANDEN = {
-    "r/LocalLLaMA": "localllama.parquet",
-    "r/ChatGPT": "chatgpt.parquet",
+    "r/LocalLLaMA": MAP / "localllama.parquet",
+    "r/ChatGPT": MAP / "chatgpt.parquet",
 }
 KLEUREN = {"r/LocalLLaMA": "#257de0", "r/ChatGPT": "#f47230"}  # blauw / oranje
 TEKST_DONKER, TEKST_GRIJS, RASTER = "#191919", "#666666", "#e6e6e6"
