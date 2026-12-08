@@ -1,0 +1,20 @@
+\section{Methods}
+
+\subsection{RQ1}
+There are many different ways users call to LLMs. For instance, a user can call ChatGPT with "GPT-5", "Chat", "Chat-GPT", etc. Standard NER models do not recognise that these names belong to the same entity. Therefore, we combine two approaches:
+
+\begin{enumerate}
+    \item We build a hand-made dictionary of all aliases of a model mapped to a singel model (e.g. "GPT-5", "Chat", "Chat-GPT" maps to "GPT").
+    \item We use a zero-shot transformer-based NER model with the label "AI model". This helps us find model names that are missing from the dictionary.
+\end{enumerate}
+
+We then count the mentions per model per week and plot them together with the release dates of major models.
+To validate this step, we manually annotate a random sample of about 300 comments and report the precision and recall of the mention detection.
+
+\subsection{RQ2}
+
+Comments often mention several models with different opinions ("Claude is much better than GPT for this"). Comment-level sentiment would therefore assign the wrong sentiment to at least one of them. We use target-dependent sentiment analysis, where a transformer model fine-tuned for this task predicts positive/neutral/negative sentiment towards one specific model in a given comment. For each model, we compute a net sentiment score per month. We only rank models that have a minimum number of mentions, so that rankings are not based on a handful of comments. To validate this step, we annotate about 300 (comment, model) pairs by hand. We then report the macro-F1 score and compare this against a simple baseline and a regular comment-level sentiment model.
+
+\subsection{RQ3}
+
+To find out what exactly users talk about, we classify each comment into one or more aspect categories (coding, reasoning/accuracy, creative writing, cost/access, censorship/refusals). We will do this using zero-shot classification with a natural language inference model. We will also check whether the data contains important topics that our predefined categories miss, and adjust the categories if needed. We then combine the aspect labels with the model-level sentiment from RQ2 to create a ranking of models per aspect. We validate the aspect classification on a manually annotated sample, and two group members label the sample independently so that we can report inter-annotator agreement.

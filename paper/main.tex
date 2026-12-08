@@ -1,0 +1,66 @@
+
+\documentclass[sigconf,authorversion,nonacm]{acmart}
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+\setcopyright{none}
+
+\begin{document}
+
+\title{Benchmarks vs Brains: Ranking Large Language Models by Reddit User Opinion in 2025}
+
+\author{Dax van Dijk}
+\affiliation{%
+  \institution{TU Delft - 6154980}
+  \country{Netherlands}}
+\email{d.l.dijk@student.tudelft.nl}
+
+\author{Koos Dahmeijer}
+\affiliation{%
+  \institution{TU Delft - 6315097}
+  \country{Netherlands}}
+\email{kdahmeijer@student.tudelft.nl}
+
+\author{Sebastiaan Deenik}
+\affiliation{%
+  \institution{TU Delft - 6311423}
+  \country{Netherlands}}
+\email{sdeenik@student.tudelft.nl}
+
+\author{Chris Doornbos}
+\affiliation{%
+  \institution{TU Delft - 6163661}
+  \country{Netherlands}}
+\email{c.doornbos@student.tudelft.nl}
+
+\author{Paris Treffers}
+\affiliation{%
+  \institution{TU Delft - 6066348}
+  \country{Netherlands}}
+\email{p.q.treffers@student.tudelft.nl}
+
+\renewcommand{\shortauthors}{}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/dataset}
+\input{sections/methods}
+\input{sections/analysis_rq1}
+\input{sections/analysis_rq2}
+\input{sections/analysis_rq3}
+\input{sections/conclusion}
+\input{sections/contributions}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

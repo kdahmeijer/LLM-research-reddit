@@ -1,0 +1,10 @@
+\section{Dataset}
+
+We use Reddit comments posted in 2025 in two subreddits: r/LocalLLaMA and r/ChatGPT. r/LocalLLaMA focuses on running and comparing Large Language Models. r/ChatGPT is a community where users leave general AI comments and where users compare ChatGPT with other models such as Claude and Gemini.
+
+Including both r/LocalLLaMA and r/ChatGPT, lets us compare a more general community with a more technical one.
+
+The data from both Reddit pages are provided as Parquet files by the teaching team. The file containing the comments from r/LocalLLaMA contains 92146 posts with a timestamp, score, subreddit and parent IDs.
+The file containing the comments from r/ChatGPT contains 483113 posts with a timestamp, score, subreddit and parent IDs.
+In total, there are 575259 posts.
+Before the analysis, we will remove deleted/removed comments, bot comments, and very short comments, and we will keep only comments that mention at least one LLM. We will not use or report usernames.
